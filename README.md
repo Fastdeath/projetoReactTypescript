@@ -1,0 +1,2 @@
+# projetoReactTypescript
+Trabalho do semestre
