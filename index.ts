@@ -1,5 +1,5 @@
 import { registerRootComponent } from 'expo';
-import 'react-native-url-polyfill/auto'; // <-- mais limpo e compatível
+import 'react-native-url-polyfill/auto';
 
 import { Home } from './src/app/Home';
 
