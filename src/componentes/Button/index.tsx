@@ -1,6 +1,7 @@
 import { TouchableOpacity, TouchableOpacityProps, Text } from "react-native";
 
 import { styles } from "./styles";
+import React from "react";
 
 type Props = TouchableOpacityProps & {
   title: string;
