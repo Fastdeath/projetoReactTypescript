@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { View , Image, TouchableOpacity, Text, FlatList, Alert} from "react-native"
-
 
 import { Item } from "@/componentes/Item"
 import { Input } from "@/componentes/Input"
@@ -9,104 +8,89 @@ import { Button } from "@/componentes/Button"
 
 import styles from "./styles"
 import { FilterStatus } from "@/Types/FilterStatus"
-import { itemsStorage, ItemStorage } from "@/storage/ItemStorage"
+import { itemService, Product, Service } from "@/services/ProductService"
+import React from "react"
 
-const FILTER_STATUS: FilterStatus[] = [FilterStatus.DONE, FilterStatus.PENDING]
-
-
+const FILTER_STATUS: FilterStatus[] = [FilterStatus.AVAILABLE, FilterStatus.UNAVAILABLE]
 
 export function Home() {
-  const [filter, setFilter] = useState(FilterStatus.PENDING)
-  const [description, setDescription] = useState('')
-  const [items, setItems] = useState<ItemStorage[]>([])
+  const [filter, setFilter] = useState<FilterStatus>(FilterStatus.AVAILABLE)
+  const [searchQuery, setSearchQuery] = useState("")
+  const [items, setItems] = useState<(Product | Service)[]>([])
+  const [loading, setLoading] = useState(true);
 
-  async function handleAdd(){
-    if(!description.trim()){
-      return Alert.alert("Adicionar", "Informe a descrição do item.")
-    }
-    const newItem = {
-      id:Math.random().toString(36).substring(2),
-      description, 
-      status: FilterStatus.PENDING
-    }
-
-    await itemsStorage.add(newItem)
-    await itemsByStatus()
-
-    Alert.alert("Adicionado", `${description} adicionado com sucesso!`)
-    setDescription('')
-    setFilter(FilterStatus.PENDING)
-  }
-
-  function update(value: FilterStatus){
-    setFilter(value)
-  }
-
-  async function itemsByStatus(){
-    try{
-      const response = await itemsStorage.getByStatus(filter)
-      setItems(response)
-    } catch (error) {
-      console.log(error)
-      Alert.alert("Não foi possível carregar os itens.")
-    }
-  }
-
-  async function handleRemove(id: string){
+  const fetchItems = useCallback(async () => {
+    setLoading(true);
     try {
-      await itemsStorage.remove(id)
-      await itemsByStatus()
+      let fetchedProducts: Product[] = [];
+      let fetchedServices: Service[] = [];
 
+      fetchedProducts = await itemService.getAllProducts();
+      fetchedServices = await itemService.getAllServices();
+
+      let allItems: (Product | Service)[] = [...fetchedProducts, ...fetchedServices];
+
+      if (searchQuery.trim()) {
+        const query = searchQuery.toLowerCase();
+        allItems = allItems.filter(item => 
+          item.name.toLowerCase().includes(query) || 
+          item.description.toLowerCase().includes(query)
+        );
+      }
+
+      if (filter === FilterStatus.AVAILABLE) {
+        allItems = allItems.filter(item => 
+          ('stock_quantity' in item && item.stock_quantity > 0) || 
+          ('service_id' in item)
+        );
+      } else if (filter === FilterStatus.UNAVAILABLE) {
+        allItems = allItems.filter(item => 
+          ('stock_quantity' in item && item.stock_quantity <= 0) || 
+          false
+        );
+      }
+
+      setItems(allItems);
     } catch (error) {
-      console.log(error)
-      Alert.alert("Remover", "Não foi possível remover o item.")
+      console.error("Erro ao carregar itens:", error);
+      Alert.alert("Erro", "Não foi possível carregar os itens.");
+    } finally {
+      setLoading(false);
     }
+  }, [filter, searchQuery]);
+
+  useEffect(() => {
+    fetchItems();
+  }, [fetchItems]);
+
+  async function handleAddItem(){
+    Alert.alert("Funcionalidade Indisponível", "A adição de novos produtos/serviços deve ser feita via painel administrativo ou uma tela específica.");
   }
 
-  function handleClear(){
-    Alert.alert("Limpar", "Tem certeza que deseja limpar a lista?", [
-    {text: "não", style: "cancel"},
-     {text: "sim", onPress: () => onClear() }
-    ])
+  async function handleRemoveItem(id: string){
+    Alert.alert("Funcionalidade Indisponível", "A remoção de produtos/serviços deve ser feita via painel administrativo ou uma tela específica.");
   }
 
-  async function onClear(){
-    try {
-      await itemsStorage.clear()
-      setItems([])
-    } catch (error) {
-      console.log(error)
-      Alert.alert("Limpar", "Não foi possível remover todos os itens.")
-    }
+  async function handleClearAll(){
+    Alert.alert("Funcionalidade Indisponível", "Limpar todos os produtos/serviços não é uma ação típica para o usuário final.");
   }
 
   async function handleToggleItemStatus(id: string){
-    try {
-      await itemsStorage.toggleStatus(id)
-      await itemsByStatus()
-    } catch (error) {
-      console.log(error)
-      Alert.alert("Status", "Não foi possível atualizar o status.")
-    }
+    Alert.alert("Funcionalidade Indisponível", "A alteração de status de produtos/serviços (disponibilidade) deve ser feita via painel administrativo.");
   }
-
-  useEffect(() => {
-    itemsByStatus()
-  }, [filter])
 
   return (
     <View style={{ ...styles.container }}>
-      <Image source={require('@/assets/logo.png')}
+      <Image source={require("@/assets/logo.png")}
        style={{ ...styles.logo }}/>
       <View style={styles.form}>        
        <Input 
-        placeholder="O que você precisa comprar?" 
-        onChangeText={setDescription}
-        value={description}
+        placeholder="Buscar produtos ou serviços..." 
+        onChangeText={setSearchQuery}
+        value={searchQuery}
         />
 
-        
-       <Button title="Adicionar" onPress={handleAdd}/>
+       <Button title="Buscar" onPress={fetchItems}/>
       </View>
 
       <View style={styles.content}>
@@ -120,28 +104,36 @@ export function Home() {
             />
           ))}
 
-          <TouchableOpacity style={styles.clearButton} onPress={handleClear}>
-            <Text style={styles.clearText}>Limpar</Text>
+          <TouchableOpacity style={styles.clearButton} onPress={handleClearAll}>
+            <Text style={styles.clearText}>Limpar Filtros</Text>
           </TouchableOpacity>      
         </View>
 
-
-        <FlatList
-          data={items}
-          keyExtractor={item => item.id}
-          renderItem={({item}) => (
-            <Item           
-              data={item}
-              onStatus={() => handleToggleItemStatus(item.id)}
-              onRemove={() => handleRemove(item.id)}
-            />
-          )}
-          ItemSeparatorComponent={() => <View style={styles.separator} />}
-          contentContainerStyle={styles.listContent}
-          ListEmptyComponent={() => <Text style={styles.empty}>Nenhum item aqui.</Text>}
-        />
+        {loading ? (
+          <Text style={styles.empty}>Carregando itens...</Text>
+        ) : (
+          <FlatList
+            data={items}
+            keyExtractor={(item) => (
+              'product_id' in item ? item.product_id : item.service_id
+            )}
+            renderItem={({item}) => (
+              <Item           
+                data={{
+                  id: 'product_id' in item ? item.product_id : item.service_id,
+                  description: item.name + (item.price ? ` - R$ ${item.price.toFixed(2)}` : ''),
+                  status: ('stock_quantity' in item && item.stock_quantity > 0) || ('service_id' in item) ? FilterStatus.AVAILABLE : FilterStatus.UNAVAILABLE // Simplified status mapping
+                }}
+                onStatus={() => handleToggleItemStatus('product_id' in item ? item.product_id : item.service_id)}
+                onRemove={() => handleRemoveItem('product_id' in item ? item.product_id : item.service_id)}
+              />
+            )}
+            ItemSeparatorComponent={() => <View style={styles.separator} />}
+            contentContainerStyle={styles.listContent}
+            ListEmptyComponent={() => <Text style={styles.empty}>Nenhum item encontrado.</Text>}
+          />
+        )}
       </View>      
     </View>
   )
 }
-

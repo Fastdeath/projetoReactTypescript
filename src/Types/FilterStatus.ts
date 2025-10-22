@@ -1,4 +1,4 @@
 export enum FilterStatus {
-  PENDING = 'pending',
-  DONE = 'done',
+  AVAILABLE = 'available',
+  UNAVAILABLE = 'unavailable',
 }
