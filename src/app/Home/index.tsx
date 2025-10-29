@@ -1,17 +1,27 @@
+
 import { useState, useEffect, useCallback } from "react"
 import { View , Image, TouchableOpacity, Text, FlatList, Alert} from "react-native"
 
-import { Item } from "@/componentes/Item"
+
+import { Item } from "@/componentes/Item" 
 import { Input } from "@/componentes/Input"
 import { Filter } from "@/componentes/Filter"
 import { Button } from "@/componentes/Button"
 
 import styles from "./styles"
-import { FilterStatus } from "@/Types/FilterStatus"
-import { itemService, Product, Service } from "@/services/ProductService"
+import { itemService, Product, Service, FilterStatus } from "@/services/ProductService"
 import React from "react"
 
+
 const FILTER_STATUS: FilterStatus[] = [FilterStatus.AVAILABLE, FilterStatus.UNAVAILABLE]
+function getItemStatus(item: Product | Service): FilterStatus {
+  if ('stock_quantity' in item) {
+    return item.stock_quantity > 0 ? FilterStatus.AVAILABLE : FilterStatus.UNAVAILABLE;
+  }
+
+  return FilterStatus.AVAILABLE;
+}
+
 
 export function Home() {
   const [filter, setFilter] = useState<FilterStatus>(FilterStatus.AVAILABLE)
@@ -30,6 +40,7 @@ export function Home() {
 
       let allItems: (Product | Service)[] = [...fetchedProducts, ...fetchedServices];
 
+      // 1. Filtragem por busca
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
         allItems = allItems.filter(item => 
@@ -38,22 +49,17 @@ export function Home() {
         );
       }
 
+     
       if (filter === FilterStatus.AVAILABLE) {
-        allItems = allItems.filter(item => 
-          ('stock_quantity' in item && item.stock_quantity > 0) || 
-          ('service_id' in item)
-        );
+        allItems = allItems.filter(item => getItemStatus(item) === FilterStatus.AVAILABLE);
       } else if (filter === FilterStatus.UNAVAILABLE) {
-        allItems = allItems.filter(item => 
-          ('stock_quantity' in item && item.stock_quantity <= 0) || 
-          false
-        );
+        allItems = allItems.filter(item => getItemStatus(item) === FilterStatus.UNAVAILABLE);
       }
 
       setItems(allItems);
     } catch (error) {
       console.error("Erro ao carregar itens:", error);
-      Alert.alert("Erro", "Não foi possível carregar os itens.");
+      Alert.alert("Erro", "Não foi possível carregar os itens. Verifique o seu itemService.");
     } finally {
       setLoading(false);
     }
@@ -63,6 +69,7 @@ export function Home() {
     fetchItems();
   }, [fetchItems]);
 
+  // Funções de manipulação (mantidas como no original, com alertas)
   async function handleAddItem(){
     Alert.alert("Funcionalidade Indisponível", "A adição de novos produtos/serviços deve ser feita via painel administrativo ou uma tela específica.");
   }
@@ -72,7 +79,8 @@ export function Home() {
   }
 
   async function handleClearAll(){
-    Alert.alert("Funcionalidade Indisponível", "Limpar todos os produtos/serviços não é uma ação típica para o usuário final.");
+    setSearchQuery("");
+    setFilter(FilterStatus.AVAILABLE);
   }
 
   async function handleToggleItemStatus(id: string){
@@ -117,21 +125,32 @@ export function Home() {
             keyExtractor={(item) => (
               'product_id' in item ? item.product_id : item.service_id
             )}
-            renderItem={({item}) => (
-              <Item           
-                data={{
-                  id: 'product_id' in item ? item.product_id : item.service_id,
-                  description: item.name + (item.price ? ` - R$ ${item.price.toFixed(2)}` : ''),
-                  status: ('stock_quantity' in item && item.stock_quantity > 0) || ('service_id' in item) ? FilterStatus.AVAILABLE : FilterStatus.UNAVAILABLE // Simplified status mapping
-                }}
-                onStatus={() => handleToggleItemStatus('product_id' in item ? item.product_id : item.service_id)}
-                onRemove={() => handleRemoveItem('product_id' in item ? item.product_id : item.service_id)}
-              />
-            )}
+            renderItem={({item}) => {
+              const itemId = 'product_id' in item ? item.product_id : item.service_id;
+              const itemStatus = getItemStatus(item);
+               console.log(`Produto: ${item.name} | Estoque: ${'stock_quantity' in item ? item.stock_quantity : 'N/A'} | Status Calculado: ${itemStatus}`);
+              // Formatação do preço para exibição
+              const priceText = item.price ? ` - R$ ${item.price.toFixed(2).replace('.', ',')}` : '';
+
+              return (
+                <Item           
+                  data={{
+                    id: itemId,
+                    description: item.name + priceText,
+                    status: itemStatus as FilterStatus,
+                  }}
+                  onStatus={() => handleToggleItemStatus(itemId)}
+                  onRemove={() => handleRemoveItem(itemId)}
+                />
+              );
+              
+            }}
+            
             ItemSeparatorComponent={() => <View style={styles.separator} />}
             contentContainerStyle={styles.listContent}
             ListEmptyComponent={() => <Text style={styles.empty}>Nenhum item encontrado.</Text>}
           />
+          
         )}
       </View>      
     </View>

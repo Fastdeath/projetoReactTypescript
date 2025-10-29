@@ -1,85 +1,49 @@
-import { supabase } from "@/lib/supabase";
-
-export type Product = {
-  product_id: string;
-  name: string;
-  description: string;
-  price: number;
-  stock_quantity: number;
-  category: string;
-  image_url: string;
-  created_at: string;
-};
-
-export type Service = {
-  service_id: string;
-  name: string;
-  description: string;
-  price: number;
-  category: string;
-  image_url: string;
-  created_at: string;
-};
-
-async function getAllProducts(): Promise<Product[]> {
-  const { data, error } = await supabase
-    .from("products")
-    .select("*");
-
-  if (error) {
-    console.error("Erro ao buscar produtos:", error);
-    throw error;
-  }
-
-  return data || [];
+export enum FilterStatus {
+    AVAILABLE = "Disponível",
+    UNAVAILABLE = "Indisponível",
+    
 }
 
-async function getProductById(id: string): Promise<Product | null> {
-  const { data, error } = await supabase
-    .from("products")
-    .select("*")
-    .eq("product_id", id)
-    .single();
-
-  if (error) {
-    console.error("Erro ao buscar produto:", error);
-    throw error;
-  }
-
-  return data;
+export interface Product {
+    product_id: string;
+    name: string;
+    description: string;
+    price: number;
+    category: string;
+    stock_quantity: number; 
+    image_url?: string;
 }
 
-async function getAllServices(): Promise<Service[]> {
-  const { data, error } = await supabase
-    .from("services")
-    .select("*");
-
-  if (error) {
-    console.error("Erro ao buscar serviços:", error);
-    throw error;
-  }
-
-  return data || [];
+export interface Service {
+    service_id: string;
+    name: string;
+    description: string;
+    price: number;
+    
 }
 
-async function getServiceById(id: string): Promise<Service | null> {
-  const { data, error } = await supabase
-    .from("services")
-    .select("*")
-    .eq("service_id", id)
-    .single();
+// Dados de Exemplo 
+const MOCK_PRODUCTS: Product[] = [
+  
+    { product_id: "p1", name: "Mesa de canto / lateral em madeira", description: "Ideal para sua sala", price: 539.90, category:"moveis", stock_quantity: 10, image_url: "cadeira.png"},
+    { product_id: "p2", name: "Cadeira", description: "Design moderno e elegante", price: 149.99, category:"moveis", stock_quantity: 10 }, 
+    { product_id: "p3", name: "Escrivaninha", description: "Funcional e elegante, esta escrivaninha foi desenvolvida para quem busca praticidade sem abrir mão do design.", price: 400.00, category:"moveis", stock_quantity: 10},
+];
 
-  if (error) {
-    console.error("Erro ao buscar serviço:", error);
-    throw error;
-  }
-
-  return data;
-}
+const MOCK_SERVICES: Service[] = [
+    { service_id: "s1", name: "Montagem", description: "Montagem para seu móvel", price: 120.00 },
+];
 
 export const itemService = {
-  getAllProducts,
-  getProductById,
-  getAllServices,
-  getServiceById,
+    // Simula a busca de todos os produtos
+    async getAllProducts(): Promise<Product[]> {
+        await new Promise(resolve => setTimeout(resolve, 500));
+        return MOCK_PRODUCTS;
+    },
+
+    // Simula a busca de todos os serviços
+    async getAllServices(): Promise<Service[]> {
+        await new Promise(resolve => setTimeout(resolve, 500));
+        return MOCK_SERVICES;
+    },
 };
