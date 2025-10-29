@@ -1,6 +1,6 @@
 
 import { useState, useEffect, useCallback } from "react"
-import { View , Image, TouchableOpacity, Text, FlatList, Alert} from "react-native"
+import { View , Image, TouchableOpacity, Text, FlatList, Alert } from "react-native"
 
 
 import { Item } from "@/componentes/Item" 
