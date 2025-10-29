@@ -1,5 +1,6 @@
 import { FilterStatus } from "@/Types/FilterStatus";
 import { CircleDashed, CircleCheck } from "lucide-react-native";
+import React from "react";
 
 export function StatusIcon({status}: {status: FilterStatus}) {
   return status === FilterStatus.DONE ? (
