@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { FilterStatus } from '@/services/ProductService'; 
+import { FilterStatus } from '../../Types/FilterStatus';
 
 interface ItemData {
     id: string;

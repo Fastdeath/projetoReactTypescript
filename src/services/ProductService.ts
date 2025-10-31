@@ -1,8 +1,4 @@
-export enum FilterStatus {
-    AVAILABLE = "Disponível",
-    UNAVAILABLE = "Indisponível",
-    
-}
+import { FilterStatus } from '@/Types/FilterStatus';
 
 export interface Product {
     product_id: string;

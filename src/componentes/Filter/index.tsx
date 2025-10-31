@@ -1,8 +1,9 @@
+import React from 'react';
 import { TouchableOpacity, TouchableOpacityProps, Text } from "react-native";
 
 
 import styles from "./styles";
-import { FilterStatus } from "@/Types/FilterStatus";
+import { FilterStatus } from "../../Types/FilterStatus";
 import { StatusIcon } from "../StatusIcon";
 
 type Props = TouchableOpacityProps & {
@@ -19,7 +20,7 @@ export function Filter({ status, isActive, ...rest }: Props){
         
       <StatusIcon status={status} />
       <Text style={styles.title}>
-        {status === FilterStatus.DONE ? 'comprados' : 'Pendentes'}
+        {status === FilterStatus.AVAILABLE ? 'Disponível' : 'Indisponível'}
       </Text>
     </TouchableOpacity>
   )
