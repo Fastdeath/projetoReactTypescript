@@ -5,7 +5,7 @@ import React, { useMemo, useState } from "react";
 
 type CartItem = {id: string; name: string; quantity: number; price: number;};
 
-// itens iniciais só pra exemplo no front
+// itens iniciais pra exemplo no front
 const INITIAL_ITEMS: CartItem[] = [
   { id: "1", name: "Mesa de canto / lateral em madeira", quantity: 1, price: 539.9 },
   { id: "2", name: "Cadeira - design moderno", quantity: 2, price: 149.99 },

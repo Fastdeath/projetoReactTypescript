@@ -65,7 +65,7 @@ export default StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: "#7BC67B",
-    backgroundColor: "#E9F8E9", // verdinho suave tipo "disponível"
+    backgroundColor: "#E9F8E9", // verde suave tipo "disponível"
   },
 
   itemName: {
