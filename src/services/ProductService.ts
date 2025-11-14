@@ -41,7 +41,7 @@ const MOCK_SERVICES: Service[] = [
     { service_id: "s2", name: "Restauração", description: "Restauração de item antigo", price: 170.00 },
     { service_id: "s3", name: "Conserto", description: "Conserto para seu item danficado", price: 140.00 },
     { service_id: "s4", name: "Instalação", description: "Instalação de seu item", price: 110.00 },
-    { service_id: "s5", name: "Verniz e acabamento", description: "Envernização e acabamento em seu item", price: 8s0.00 },
+    { service_id: "s5", name: "Verniz e acabamento", description: "Envernização e acabamento em seu item", price: 80.00 },
 ];
 
 export const itemService = {
