@@ -13,6 +13,8 @@ const styles = StyleSheet.create({
     width: '100%',
     resizeMode: 'contain',
     marginBottom: 40,
+    borderRadius: 12,
+    overflow: 'hidden',
   },
   welcomeContainer: {
     marginBottom: 32,
