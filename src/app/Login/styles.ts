@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native";
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#F5E6D3',
     paddingHorizontal: 24,
     justifyContent: 'center',
     paddingBottom: 100,
@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   loginButton: {
-    backgroundColor: '#2C46B1',
+    backgroundColor: '#8B4513',
     height: 56,
     borderRadius: 8,
     justifyContent: 'center',
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
   },
   signupLink: {
     fontSize: 14,
-    color: '#2C46B1',
+    color: '#8B4513',
     fontWeight: '600',
     marginLeft: 4,
   },

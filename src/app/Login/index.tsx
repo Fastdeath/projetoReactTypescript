@@ -4,11 +4,11 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  Image,
   Alert,
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { Logo } from '../../componentes/Logo';
 import styles from './styles';
 
 interface LoginProps {
@@ -102,10 +102,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={styles.container}
     >
-      <Image
-        source={require('../../assets/logo.png')}
-        style={styles.logo}
-      />
+      <Logo width={280} height={90} />
 
       <View style={styles.welcomeContainer}>
         <Text style={styles.welcomeTitle}>

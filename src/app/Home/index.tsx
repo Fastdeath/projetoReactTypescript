@@ -7,6 +7,7 @@ import { Input } from "@/componentes/Input"
 import { Filter } from "@/componentes/Filter"
 import { Button } from "@/componentes/Button"
 import { Login } from "../Login"
+import { Logo } from "@/componentes/Logo"
 
 import styles from "./styles"
 import { itemService, Product, Service } from "../../services/ProductService"
@@ -133,8 +134,7 @@ export function Home() {
   return (
     <>
     <View style={{ ...styles.container }}>
-      <Image source={require("@/assets/logo.png")}
-       style={{ ...styles.logo }}/>
+      <Logo />
       <View style={styles.form}>        
         <Input 
           placeholder="Buscar produtos ou serviços..." 

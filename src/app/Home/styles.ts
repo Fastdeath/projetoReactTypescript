@@ -4,11 +4,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: 'center',
-    backgroundColor: '#d0d2d8',
+    backgroundColor: '#F5E6D3',
     paddingTop: 62,
   },
   cartButton: {
-    backgroundColor: '#2C46B1',
+    backgroundColor: '#8B4513',
     height: 48,
     width: '100%',
     borderRadius: 8,
@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     width: '100%',
-    backgroundColor: '#2C46B1',
+    backgroundColor: '#6B4423',
     padding: 10,
     alignItems: 'center',
   },
@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   logoutButton: {
-    color: '#2C46B1',
+    color: '#8B4513',
     fontSize: 12,
     fontWeight: '600',
   },

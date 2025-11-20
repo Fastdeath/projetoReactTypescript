@@ -42,8 +42,8 @@ const itemStyles = StyleSheet.create({
         borderWidth: 1,
     },
     available: {
-        borderColor: '#4CAF50', 
-        backgroundColor: '#E8F5E9',
+        borderColor: '#A0522D', 
+        backgroundColor: '#F5DEB3',
     },
     unavailable: {
         borderColor: '#F44336',
@@ -61,13 +61,13 @@ const itemStyles = StyleSheet.create({
     statusButton: {
         padding: 8,
         borderRadius: 4,
-        backgroundColor: '#2196F3', 
+        backgroundColor: '#8B4513', 
         marginRight: 5,
     },
     removeButton: {
         padding: 8,
         borderRadius: 4,
-        backgroundColor: '#F44336', 
+        backgroundColor: '#CD853F', 
     },
     buttonText: {
         color: '#FFF',
