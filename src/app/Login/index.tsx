@@ -8,6 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { Logo } from '@/componentes/Logo';
 import { authService } from '@/services/AuthService';
 import styles from './styles';
 
