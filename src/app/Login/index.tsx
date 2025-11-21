@@ -9,6 +9,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { authService } from '@/services/AuthService';
 import styles from './styles';
 
 interface LoginProps {
@@ -16,6 +17,7 @@ interface LoginProps {
 }
 
 export function Login({ onLoginSuccess }: LoginProps) {
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSignUp, setIsSignUp] = useState(false);
@@ -45,12 +47,14 @@ export function Login({ onLoginSuccess }: LoginProps) {
 
     setLoading(true);
     try {
-      // Simulando uma requisição de login
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const result = await authService.signIn(email, password);
       
-      // Aqui você pode integrar com Supabase ou outro serviço de autenticação
-      Alert.alert('Sucesso', `Login realizado com sucesso! Bem-vindo, ${email}`);
-      onLoginSuccess(email);
+      if (result.success) {
+        Alert.alert('Sucesso', `Bem-vindo, ${result.user?.name}!`);
+        onLoginSuccess(email);
+      } else {
+        Alert.alert('Erro', result.message);
+      }
     } catch (error) {
       Alert.alert('Erro', 'Falha ao fazer login. Tente novamente.');
     } finally {
@@ -59,8 +63,13 @@ export function Login({ onLoginSuccess }: LoginProps) {
   };
 
   const handleSignUp = async () => {
-    if (!email || !password || !confirmPassword) {
+    if (!name || !email || !password || !confirmPassword) {
       Alert.alert('Erro', 'Por favor, preencha todos os campos');
+      return;
+    }
+
+    if (name.length < 3) {
+      Alert.alert('Erro', 'O nome deve ter no mínimo 3 caracteres');
       return;
     }
 
@@ -81,15 +90,18 @@ export function Login({ onLoginSuccess }: LoginProps) {
 
     setLoading(true);
     try {
-      // Simulando uma requisição de cadastro
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const result = await authService.signUp(name, email, password);
       
-      // Aqui você pode integrar com Supabase ou outro serviço de autenticação
-      Alert.alert('Sucesso', 'Conta criada com sucesso! Faça login para continuar.');
-      setIsSignUp(false);
-      setEmail('');
-      setPassword('');
-      setConfirmPassword('');
+      if (result.success) {
+        Alert.alert('Sucesso', result.message + ' Agora faça login para continuar.');
+        setIsSignUp(false);
+        setName('');
+        setEmail('');
+        setPassword('');
+        setConfirmPassword('');
+      } else {
+        Alert.alert('Erro', result.message);
+      }
     } catch (error) {
       Alert.alert('Erro', 'Falha ao criar conta. Tente novamente.');
     } finally {
@@ -119,6 +131,22 @@ export function Login({ onLoginSuccess }: LoginProps) {
       </View>
 
       <View style={styles.formContainer}>
+        {isSignUp && (
+          <View>
+            <View style={styles.inputContainer}>
+              <Text style={styles.inputIcon}>👤</Text>
+              <TextInput
+                style={styles.input}
+                placeholder="Nome completo"
+                placeholderTextColor="#999"
+                value={name}
+                onChangeText={setName}
+                editable={!loading}
+              />
+            </View>
+          </View>
+        )}
+
         <View>
           <View style={styles.inputContainer}>
             <Text style={styles.inputIcon}>✉️</Text>
@@ -183,6 +211,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
         </Text>
         <TouchableOpacity onPress={() => {
           setIsSignUp(!isSignUp);
+          setName('');
           setEmail('');
           setPassword('');
           setConfirmPassword('');

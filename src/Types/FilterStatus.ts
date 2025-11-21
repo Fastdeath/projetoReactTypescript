@@ -1,5 +1,4 @@
 export enum FilterStatus {
-  AVAILABLE = 'available',
-  UNAVAILABLE = 'unavailable',
-  DONE = "DONE",
+  PRODUTO = 'produto',
+  SERVICO = 'servico',
 }
