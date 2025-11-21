@@ -14,13 +14,13 @@ type Props = TouchableOpacityProps & {
 export function Filter({ status, isActive, ...rest }: Props){
   return(
     <TouchableOpacity 
-      style={[styles.container, {opacity: isActive ? 1 : 0.5}]}
-      activeOpacity={0.8} 
+      style={[styles.container, isActive && styles.containerActive]}
+      activeOpacity={0.7} 
       {...rest}>
         
-      <StatusIcon status={status} />
-      <Text style={styles.title}>
-        {status === FilterStatus.AVAILABLE ? 'Disponível' : 'Indisponível'}
+      <StatusIcon status={status} isActive={isActive} />
+      <Text style={[styles.title, isActive && styles.titleActive]}>
+        {status === FilterStatus.PRODUTO ? 'Produto' : 'Serviço'}
       </Text>
     </TouchableOpacity>
   )

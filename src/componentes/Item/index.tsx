@@ -1,77 +1,82 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { FilterStatus } from '../../Types/FilterStatus';
+import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
+import { Package } from 'lucide-react-native';
 
 interface ItemData {
     id: string;
-    description: string;
-    status: FilterStatus;
+    name: string;
+    price: number;
+    image_url?: string;
 }
 
 interface ItemProps {
     data: ItemData;
-    // Reintroduzindo as props originais
-    onStatus: () => void; 
-    onRemove: () => void; 
+    onPress: () => void;
 }
 
-export function Item({ data, onStatus, onRemove }: ItemProps) {
-    const isAvailable = data.status === FilterStatus.AVAILABLE;
-
+export function Item({ data, onPress }: ItemProps) {
     return (
-        <View style={[itemStyles.container, isAvailable ? itemStyles.available : itemStyles.unavailable]}>
-            <Text style={itemStyles.description}>{data.description}</Text>
-            <View style={itemStyles.actions}>
-                <TouchableOpacity style={itemStyles.statusButton} onPress={onStatus}>
-                    <Text style={itemStyles.buttonText}>{isAvailable ? 'Disponível' : 'Indisponível'}</Text>
-                </TouchableOpacity>
-                
+        <TouchableOpacity style={itemStyles.container} onPress={onPress}>
+            {data.image_url ? (
+                <Image 
+                    source={{ uri: data.image_url }}
+                    style={itemStyles.image}
+                />
+            ) : (
+                <View style={itemStyles.imagePlaceholder}>
+                    <Package size={40} color="#2c46b1" />
+                </View>
+            )}
+            <View style={itemStyles.info}>
+                <Text style={itemStyles.name} numberOfLines={2}>{data.name}</Text>
+                <Text style={itemStyles.price}>R$ {data.price.toFixed(2).replace('.', ',')}</Text>
             </View>
-        </View>
+        </TouchableOpacity>
     );
 }
 
 const itemStyles = StyleSheet.create({
     container: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
         alignItems: 'center',
-        padding: 15,
-        marginVertical: 5,
+        padding: 12,
+        marginVertical: 6,
+        marginHorizontal: 10,
         borderRadius: 8,
         borderWidth: 1,
+        borderColor: '#2c46b1',
+        backgroundColor: '#E3F2FD',
     },
-    available: {
-        borderColor: '#A0522D', 
-        backgroundColor: '#F5DEB3',
+    image: {
+        width: 80,
+        height: 80,
+        borderRadius: 6,
+        backgroundColor: '#ccc',
     },
-    unavailable: {
-        borderColor: '#F44336',
-        backgroundColor: '#FFEBEE',
+    imagePlaceholder: {
+        width: 80,
+        height: 80,
+        borderRadius: 6,
+        backgroundColor: '#f0f0f0',
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderWidth: 1,
+        borderColor: '#ddd',
     },
-    description: {
+    info: {
         flex: 1,
+        marginLeft: 12,
+        justifyContent: 'center',
+    },
+    name: {
         fontSize: 16,
-        color: '#333',
-    },
-    actions: {
-        flexDirection: 'row',
-        marginLeft: 10,
-    },
-    statusButton: {
-        padding: 8,
-        borderRadius: 4,
-        backgroundColor: '#8B4513', 
-        marginRight: 5,
-    },
-    removeButton: {
-        padding: 8,
-        borderRadius: 4,
-        backgroundColor: '#CD853F', 
-    },
-    buttonText: {
-        color: '#FFF',
         fontWeight: 'bold',
-        fontSize: 12,
+        color: '#333',
+        marginBottom: 4,
+    },
+    price: {
+        fontSize: 14,
+        color: '#2c46b1',
+        fontWeight: '600',
     }
 });
