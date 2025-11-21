@@ -58,7 +58,7 @@ export function CartScreen({
           />
         ) : (
           <View style={styles.imagePlaceholder}>
-            <Package size={30} color="#2c46b1" />
+            <Package size={30} color="#8B4513" />
           </View>
         )}
 
@@ -75,7 +75,7 @@ export function CartScreen({
               style={styles.quantityButton}
               onPress={() => handleDecrement(itemId)}
             >
-              <Minus size={16} color="#2c46b1" />
+              <Minus size={16} color="#8B4513" />
             </TouchableOpacity>
 
             <Text style={styles.quantityValue}>{cartItem.quantity}</Text>
@@ -84,7 +84,7 @@ export function CartScreen({
               style={styles.quantityButton}
               onPress={() => handleIncrement(itemId)}
             >
-              <Plus size={16} color="#2c46b1" />
+              <Plus size={16} color="#8B4513" />
             </TouchableOpacity>
           </View>
         </View>
@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f5f5f5',
   },
   header: {
-    backgroundColor: '#2c46b1',
+    backgroundColor: '#8B4513',
     paddingHorizontal: 16,
     paddingVertical: 12,
   },
@@ -204,14 +204,14 @@ const styles = StyleSheet.create({
   listContent: {
     padding: 12,
   },
-  cartItemContainer: {
+  cartItem: {
     flexDirection: 'row',
     backgroundColor: '#fff',
     borderRadius: 8,
     padding: 12,
     marginBottom: 12,
     borderLeftWidth: 4,
-    borderLeftColor: '#2c46b1',
+    borderLeftColor: '#8B4513',
   },
   itemImage: {
     width: 70,
@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
   },
   itemPrice: {
     fontSize: 13,
-    color: '#2c46b1',
+    color: '#8B4513',
     fontWeight: '600',
     marginBottom: 6,
   },
@@ -274,7 +274,7 @@ const styles = StyleSheet.create({
   itemTotal: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#2c46b1',
+    color: '#8B4513',
   },
   deleteButton: {
     padding: 6,
@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   continuShoppingButton: {
-    backgroundColor: '#2c46b1',
+    backgroundColor: '#8B4513',
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 6,
@@ -318,13 +318,13 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   totalSection: {
-    backgroundColor: '#E3F2FD',
+    backgroundColor: '#F5E6D3',
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderRadius: 6,
     marginBottom: 16,
     borderLeftWidth: 4,
-    borderLeftColor: '#2c46b1',
+    borderLeftColor: '#8B4513',
   },
   totalLabel: {
     fontSize: 12,
@@ -334,7 +334,7 @@ const styles = StyleSheet.create({
   totalPrice: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#2c46b1',
+    color: '#8B4513',
   },
   buttonsContainer: {
     flexDirection: 'row',
@@ -345,11 +345,11 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 6,
     borderWidth: 2,
-    borderColor: '#2c46b1',
+    borderColor: '#8B4513',
     alignItems: 'center',
   },
   backButtonText: {
-    color: '#2c46b1',
+    color: '#8B4513',
     fontSize: 14,
     fontWeight: 'bold',
   },
@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 12,
     borderRadius: 6,
-    backgroundColor: '#2c46b1',
+    backgroundColor: '#8B4513',
     alignItems: 'center',
   },
   checkoutButtonText: {

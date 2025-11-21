@@ -24,7 +24,7 @@ export function Item({ data, onPress }: ItemProps) {
                 />
             ) : (
                 <View style={itemStyles.imagePlaceholder}>
-                    <Package size={40} color="#2c46b1" />
+                    <Package size={40} color="#8B4513" />
                 </View>
             )}
             <View style={itemStyles.info}>
@@ -44,8 +44,8 @@ const itemStyles = StyleSheet.create({
         marginHorizontal: 10,
         borderRadius: 8,
         borderWidth: 1,
-        borderColor: '#2c46b1',
-        backgroundColor: '#E3F2FD',
+        borderColor: '#8B4513',
+        backgroundColor: '#F5E6D3',
     },
     image: {
         width: 80,
@@ -76,7 +76,7 @@ const itemStyles = StyleSheet.create({
     },
     price: {
         fontSize: 14,
-        color: '#2c46b1',
+        color: '#8B4513',
         fontWeight: '600',
     }
 });

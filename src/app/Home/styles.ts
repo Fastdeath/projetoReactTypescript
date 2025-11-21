@@ -50,12 +50,6 @@ const styles = StyleSheet.create({
     color: '#FFF',
     fontSize: 12,
   },
-  logo: {
-    height: 110, 
-    width: 300,
-    borderRadius: 12,
-    overflow: 'hidden',
-  }, 
   form: {
     width: '100%',
     paddingHorizontal: 16,

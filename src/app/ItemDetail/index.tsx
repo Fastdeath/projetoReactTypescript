@@ -47,7 +47,7 @@ export function ItemDetail({ item, onAddToCart, onBack }: ItemDetailProps) {
                     />
                 ) : (
                     <View style={styles.imagePlaceholder}>
-                        <Package size={80} color="#2c46b1" />
+                        <Package size={80} color="#8B4513" />
                     </View>
                 )}
 
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     },
     backButtonText: {
         fontSize: 16,
-        color: '#2c46b1',
+        color: '#8B4513',
         fontWeight: '600',
     },
     scrollContent: {
@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     price: {
         fontSize: 20,
         fontWeight: 'bold',
-        color: '#2c46b1',
+        color: '#8B4513',
     },
     quantitySection: {
         marginBottom: 16,
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
     quantityButtonText: {
         fontSize: 20,
         fontWeight: 'bold',
-        color: '#2c46b1',
+        color: '#8B4513',
     },
     quantityValue: {
         flex: 1,
@@ -225,12 +225,12 @@ const styles = StyleSheet.create({
         color: '#333',
     },
     totalSection: {
-        backgroundColor: '#E3F2FD',
+        backgroundColor: '#F5E6D3',
         padding: 12,
         borderRadius: 6,
         marginBottom: 20,
         borderLeftWidth: 4,
-        borderLeftColor: '#2c46b1',
+        borderLeftColor: '#8B4513',
     },
     totalLabel: {
         fontSize: 12,
@@ -240,10 +240,10 @@ const styles = StyleSheet.create({
     totalPrice: {
         fontSize: 24,
         fontWeight: 'bold',
-        color: '#2c46b1',
+        color: '#8B4513',
     },
     addButton: {
-        backgroundColor: '#2c46b1',
+        backgroundColor: '#8B4513',
         paddingVertical: 14,
         paddingHorizontal: 16,
         borderRadius: 6,

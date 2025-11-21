@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   successText: {
-    color: '#4CAF50',
+    color: '#228B22',
     fontSize: 12,
     marginTop: 4,
   },
